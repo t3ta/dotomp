@@ -1,0 +1,88 @@
+name: CI
+
+# The adapter (agent/extensions/pr-watch-monitor) spawns real child processes in its tests and
+# was merged without a Linux run (#128). Both operating systems run the repository's three gates
+# on every pull request, and the skip check turns any skip other than the expected ones into a
+# failure instead of letting it flow past as "3 skip" (#89).
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: gates (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-24.04]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # bun.lock is lockfileVersion 2, which Bun 1.3 cannot read; 1.4.0 installed it with
+      # --frozen-lockfile on both runners in run 34269904195 (#118).
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.0"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type-check
+        run: |
+          bun run typecheck
+          bun run typecheck:tests
+
+      # The test exit code is recorded and re-raised after the skip check, so a failing run is
+      # never reported as green, and a crash that leaves no report makes the skip check fail on
+      # the missing file instead. GitHub Actions runs each step as `bash -e`, so the exit code is
+      # captured with `||` -- a trailing `; code=$?` would never be reached after a failure.
+      # integration.test.ts decides whether to run by looking for the shared pr-watch skill under
+      # homedir(). The tests run with an empty HOME so that decision does not depend on what the
+      # runner image happens to carry: exactly those three tests skip, on every OS, every time.
+      # Only this step sees the empty HOME; bun was installed and the dependencies fetched with
+      # the runner's own.
+      - name: Run the tests
+        id: tests
+        run: |
+          set -uo pipefail
+          export HOME="${RUNNER_TEMP}/empty-home"
+          mkdir -p "$HOME"
+          code=0
+          bun run test --reporter=junit --reporter-outfile="$GITHUB_WORKSPACE/junit.xml" || code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          echo "bun run test exited $code"
+
+      # Exactly the three integration tests are expected to skip (empty HOME above). Anything
+      # else that skips -- or one of those three not skipping -- fails the job.
+      - name: Check the skipped tests against the expected set
+        if: ${{ !cancelled() }}
+        run: |
+          set -uo pipefail
+          skip=0
+          python3 .github/scripts/check_skips.py --root "$GITHUB_WORKSPACE" junit.xml || skip=$?
+          bun_exit="${{ steps.tests.outputs.exit }}"
+          echo "skip check exit: $skip; bun run test exit: ${bun_exit:-<not recorded>}"
+          if [ "$skip" -ne 0 ]; then exit "$skip"; fi
+          if [ -z "${bun_exit:-}" ]; then
+            echo "no test exit code was recorded" >&2
+            exit 1
+          fi
+          if [ "$bun_exit" -ne 0 ]; then
+            echo "bun run test failed (exit $bun_exit); failing after the skip check so both are visible" >&2
+            exit "$bun_exit"
+          fi

@@ -1,0 +1,59 @@
+{
+  "owner": "t3ta",
+  "ownerType": "user",
+  "repo": "dotomp",
+  "projectNumber": 4,
+  "laneParents": {},
+  "claimAnchor": 1,
+  "laneWip": {
+    "independent": 2
+  },
+  "laneScopes": {
+    "pr-watch": [
+      "pr-watch"
+    ],
+    "independent": [
+      "chore",
+      "docs",
+      "doc",
+      "ci",
+      "deps",
+      "tooling",
+      "config",
+      "agents",
+      "test",
+      "tests"
+    ]
+  },
+  "milestone": "",
+  "projectId": "PVT_kwHOAH8ofM4BiS3X",
+  "fields": {
+    "status": {
+      "id": "PVTSSF_lAHOAH8ofM4BiS3XzhhLcZE",
+      "options": {
+        "Backlog": "17863aa5",
+        "Ready": "f034be8e",
+        "In Progress": "aac0cf65",
+        "In Review": "e9925f7d",
+        "Blocked": "61b5c136",
+        "Done": "81c3836b"
+      }
+    },
+    "priority": {
+      "id": "PVTSSF_lAHOAH8ofM4BiS3XzhhLcdA",
+      "options": {
+        "P0": "c7b5fc64",
+        "P1": "6b9e2930",
+        "P2": "d9c0550f",
+        "P3": "a0753dcb"
+      }
+    },
+    "lane": {
+      "id": "PVTSSF_lAHOAH8ofM4BiS3XzhhLcdE",
+      "options": {
+        "pr-watch": "adacfa9c",
+        "independent": "f62b21be"
+      }
+    }
+  }
+}

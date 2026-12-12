@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"lib": ["ES2023"],
+		"module": "Preserve",
+		"moduleResolution": "bundler",
+		"types": ["bun"],
+		"strict": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+		"forceConsistentCasingInFileNames": true
+	},
+	"include": ["agent/checks/**/*.ts", "agent/extensions/**/*.ts", "agent/frozen/**/*.ts"],
+	"exclude": ["agent/**/*.test.ts"]
+}

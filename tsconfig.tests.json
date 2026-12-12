@@ -1,0 +1,5 @@
+{
+	"extends": "./tsconfig.json",
+	"include": ["agent/checks/**/*.ts", "agent/extensions/**/*.ts", "agent/frozen/**/*.ts"],
+	"exclude": []
+}

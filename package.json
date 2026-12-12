@@ -1,0 +1,15 @@
+{
+	"name": "dotomp",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"typecheck:tests": "tsc --noEmit -p tsconfig.tests.json",
+		"test": "ls agent/checks/*.test.ts > /dev/null && bun test agent/checks agent/extensions"
+	},
+	"devDependencies": {
+		"@oh-my-pi/pi-coding-agent": "^18.0.9",
+		"@types/bun": "^1.4.0",
+		"typescript": "^5.9.0"
+	}
+}

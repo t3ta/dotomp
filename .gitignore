@@ -1,0 +1,60 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+**/*secret*
+**/*secrets*
+**/*token*
+**/*tokens*
+**/*credential*
+**/*credentials*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.crt
+**/*.der
+**/*.jks
+**/*.keystore
+**/id_rsa*
+**/id_ed25519*
+**/.npmrc
+**/.pypirc
+**/.netrc
+
+# OMP runtime output and caches
+logs/
+cache/
+/debug/
+/remote-host/
+/update/
+run/
+natives/
+terminal-sessions/
+/wt/
+agent/cache/
+agent/codex-client-version.json
+agent/predict/
+agent/sessions/
+agent/terminal-sessions/
+agent/blobs/
+agent/*.lock
+agent/kimi-device-id
+agent/last-changelog-version
+agent/*.db
+agent/*.db-*
+autoqa.db*
+stats.db*
+*.db-shm
+*.db-wal
+gpu_cache.json
+install-id
+
+# Browser helper state
+puppeteer/
+
+# Local typecheck tooling
+node_modules/
+
+# task-flow worktrees
+.worktrees/

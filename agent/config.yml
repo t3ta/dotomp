@@ -1,0 +1,73 @@
+symbolPreset: unicode
+composer:
+  shape: claude
+  predictions: false
+theme:
+  dark: titanium
+modelRoles:
+  default: google-ai-ultra/gemini-4-neon:high
+  plan: google-ai-ultra/gemini-4-neon:high
+  task: openai-codex/gpt-6.2-sol:high
+  smol: openai-codex/gpt-6-luna:medium
+  commit: openai-codex/gpt-6-luna:low
+  slow: openai-codex/gpt-6.2-astra:high
+  advisor: anthropic/claude-opus-5-5:high
+  designer: anthropic/claude-sonnet-5-5:high
+  web: web/zai
+  vision: nanogpt/deepseek/deepseek-v4.1-flash-1017-uncensored
+statusLine:
+  preset: default
+retry:
+  fallbackChains:
+    "google-ai-ultra/*":
+      - anthropic/claude-opus-5-5:high
+      - anthropic/claude-fable-5-2:high
+    web:
+      - web/perplexity
+      - google-ai-ultra/gemini-3.5-flash-lite
+      - anthropic/claude-haiku-5-5
+      - openai-codex/gpt-6-luna
+      - xai/grok-4.5
+      - web/exa
+      - web/tinyfish
+      - web/jina
+      - web/kagi
+      - web/tavily
+      - web/firecrawl
+      - web/brave
+      - web/kimi
+      - web/parallel
+      - web/synthetic
+      - web/searxng
+      - web/startpage
+      - web/duckduckgo
+      - web/ecosia
+      - web/google
+      - web/mojeek
+      - web/public
+      - web/hosted
+update:
+  auto: true
+task:
+  isolation:
+    enabled: false
+  enableLsp: true
+  showResolvedModelBadge: true
+  agentModelOverrides:
+    security-reviewer: openai-codex/gpt-6.2-astra:high
+    investigator: openai-codex/gpt-6.2-sol:high
+  eager: always
+display:
+  subagentLivePreview: true
+prewalk:
+  enabled: true
+  into: "@task"
+title:
+  generator: tiny
+dev:
+  autoqa: false
+startup:
+  setupWizard: false
+disabledProviders:
+  - opencode-go
+setupVersion: 3
