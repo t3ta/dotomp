@@ -56,7 +56,7 @@ task:
   agentModelOverrides:
     security-reviewer: openai-codex/gpt-6.3-astra:low
     investigator: openai-codex/gpt-6.3-astra:low
-  eager: always
+  eager: default
 display:
   subagentLivePreview: true
 prewalk:
