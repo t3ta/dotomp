@@ -7,10 +7,10 @@ theme:
 modelRoles:
   default: google-ai-ultra/gemini-4-neon:high
   plan: google-ai-ultra/gemini-4-neon:high
-  task: openai-codex/gpt-6.3-astra:high
+  task: openai-codex/gpt-6.3-astra:low
   smol: openai-codex/gpt-6-luna:medium
   commit: openai-codex/gpt-6-luna:low
-  slow: openai-codex/gpt-6.3-astra:high
+  slow: openai-codex/gpt-6.3-astra:low
   advisor: anthropic/claude-opus-5-5:high
   designer: anthropic/claude-sonnet-5-5:high
   web: web/zai
@@ -54,8 +54,8 @@ task:
   enableLsp: true
   showResolvedModelBadge: true
   agentModelOverrides:
-    security-reviewer: openai-codex/gpt-6.3-astra:high
-    investigator: openai-codex/gpt-6.3-astra:high
+    security-reviewer: openai-codex/gpt-6.3-astra:low
+    investigator: openai-codex/gpt-6.3-astra:low
   eager: always
 display:
   subagentLivePreview: true
